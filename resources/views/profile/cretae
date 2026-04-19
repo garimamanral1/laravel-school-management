@@ -1,0 +1,48 @@
+<form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
+    @csrf
+    @method('PUT')
+
+    <div class="form-group">
+        <label>Name</label>
+        <input type="text" name="name" value="{{ old('name', auth()->user()->name) }}" class="form-control" required>
+        @error('name') <small class="text-danger">{{ $message }}</small> @enderror
+    </div>
+
+    <div class="form-group mt-2">
+        <label>Email</label>
+        <input type="email" name="email" value="{{ old('email', auth()->user()->email) }}" class="form-control" required>
+        @error('email') <small class="text-danger">{{ $message }}</small> @enderror
+    </div>
+
+    <div class="form-group mt-2">
+        <label>Profile Image</label>
+        <input type="file" name="image" class="form-control" onchange="previewImage(this)">
+
+        <div class="mt-3">
+            <img id="image-preview"
+                 src="{{ auth()->user()->image ? asset('storage/' . auth()->user()->image) : asset('assets/img/default-user.png') }}"
+                 style="width:120px;height:120px;border-radius:50%;object-fit:cover;">
+        </div>
+    </div>
+
+    <div class="form-group mt-2">
+        <label>Password (leave blank to keep current)</label>
+        <input type="password" name="password" class="form-control">
+        @error('password') <small class="text-danger">{{ $message }}</small> @enderror
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Update Profile</button>
+</form>
+
+<script>
+function previewImage(input) {
+    if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('image-preview').src = e.target.result;
+        }
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+</script>
+
